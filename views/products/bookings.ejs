@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bookings</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+    <%- include('../partials/adminNavbar') %>
+  <% } else { %>
+    <%- include('../partials/navbar') %>
+  <% } %>
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <div class="card shadow-lg border-0">
+          <div class="card-body">
+            <h2 class="card-title mb-4 text-primary text-center">Bookings</h2>
+            <table class="table table-hover table-bordered align-middle">
+              <thead class="table-dark">
+                <tr>
+                  <th>Product</th>
+                  <th>User</th>
+                  <th>Quantity</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% bookings.forEach(b => { %>
+                  <tr>
+                    <td><%= b.productId && b.productId.name ? b.productId.name : 'N/A' %></td>
+                    <td><%= b.userEmail %></td>
+                    <td><span class="badge bg-info"><%= b.quantity %></span></td>
+                    <td><%= b.date.toLocaleString() %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
